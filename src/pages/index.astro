@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import Showreel from '../components/Showreel.astro';
+import Features from '../components/Features.astro';
+import Quote from '../components/Quote.astro';
+import Services from '../components/Services.astro';
+import Footer from '../components/Footer.astro';
+
+const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Blush',
+  url: site,
+  logo: `${site}favicon.svg`,
+  description: 'Independent studio for branding, web apps, product design and strategy.',
+};
+---
+
+<BaseLayout
+  title="Blush — we produce the best products"
+  description="Blush is an independent studio for branding, web apps, design and strategy. Structure first, then the facade people remember."
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <main id="content">
+    <Stats />
+    <Showreel />
+    <Features />
+    <Quote />
+    <Services />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+const stats = [
+  { value: '20,000', label: 'completed projects' },
+  { value: '10,000', label: 'prototypes' },
+  { value: '347', label: 'clients worldwide' },
+];
+---
+
+<section class="stats" id="about" aria-labelledby="about-title">
+  <div class="wrap stats__grid">
+    <dl class="stats__list">
+      {stats.map((stat) => (
+        <div class="stats__item">
+          <dt>{stat.label}</dt>
+          <dd>{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="stats__copy">
+      <h2 id="about-title">
+        Structure first, then style. Every product we ship starts with a plan that can carry weight.
+      </h2>
+      <p>
+        We are a team of designers, engineers and strategists who prefer long collaborations to
+        quick wins. Each engagement begins with research and a working prototype, so decisions are
+        made with evidence instead of opinions.
+      </p>
+      <p>
+        From a first logo to a platform used by millions, we stay with the work after launch:
+        measuring, refining and keeping the system tidy as the product grows.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats {
+    padding-block: var(--section);
+  }
+
+  .stats__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .stats__list {
+    display: grid;
+    align-content: start;
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .stats__item {
+    display: grid;
+    grid-template-areas: 'value' 'label';
+    align-content: start;
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stats__item dd {
+    grid-area: value;
+    font-family: var(--serif);
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+
+  .stats__item dt {
+    grid-area: label;
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .stats__copy h2 {
+    margin-bottom: 2rem;
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .stats__copy p {
+    max-width: 36rem;
+    color: var(--ink-soft);
+  }
+
+  .stats__copy p + p {
+    margin-top: 1.25rem;
+  }
+
+  @media (max-width: 860px) {
+    .stats__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stats__item dd {
+      font-size: clamp(1.625rem, 0.75rem + 4vw, 3rem);
+    }
+
+    .stats__item dt {
+      font-size: var(--step--1);
+    }
+  }
+</style>

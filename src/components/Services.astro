@@ -1,0 +1,124 @@
+---
+import { Picture } from 'astro:assets';
+import balconies from '../assets/services-balconies.jpg';
+
+const services = [
+  {
+    title: 'Branding',
+    text: 'Names, identities and brand guidelines built from research into your market and your people. We hand over a system your team can extend without us.',
+  },
+  {
+    title: 'Web-apps',
+    text: 'Fast, accessible web applications with a design system underneath. We prototype in code from week one and ship in small, measurable releases.',
+  },
+  {
+    title: 'Design',
+    text: 'Product, interface and editorial design with a bias for clarity. Every screen is tested with real users before it reaches development.',
+  },
+  {
+    title: 'Strategy',
+    text: 'Positioning, roadmaps and workshops that turn a vague ambition into a plan with owners, milestones and numbers to watch.',
+  },
+];
+---
+
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="services__media">
+    <Picture
+      src={balconies}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      alt="Apartment block with rows of black balconies against an orange neighbouring facade"
+    />
+  </div>
+
+  <div class="wrap services__panel">
+    <h2 id="services-title">Services</h2>
+    <ul class="services__list">
+      {services.map((service) => (
+        <li class="service">
+          <h3>{service.title}</h3>
+          <p>{service.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding-bottom: var(--section);
+  }
+
+  .services__media {
+    overflow: hidden;
+    height: clamp(260px, 42vw, 560px);
+  }
+
+  .services__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .services__panel {
+    position: relative;
+    margin-top: clamp(-8rem, -9vw, -3rem);
+    padding: clamp(2rem, 5vw, 4.5rem);
+    background: var(--paper);
+  }
+
+  .services__panel h2 {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: var(--step-3);
+    font-weight: 500;
+  }
+
+  .services__list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .service {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: 1rem 3rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--line);
+    transition: padding-left 0.4s var(--ease);
+  }
+
+  .service h3 {
+    font-size: var(--step-2);
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .service p {
+    max-width: 38rem;
+    color: var(--ink-soft);
+  }
+
+  @media (hover: hover) {
+    .service:hover {
+      padding-left: 1rem;
+    }
+
+    .service:hover h3 {
+      color: var(--blush-deep);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .services__panel {
+      margin-top: 0;
+      padding-inline: 0;
+    }
+
+    .service {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
